@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AL Studio - Perfil</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="Unhas/lixador-de-unha (1).png" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+   
+  <style>
+    :root {
+      --preto: #000000;
+      --branco: #ffffff;
+      --cinza-claro: #1a1a1a;
+      --cinza-escuro: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--preto);
+      color: var(--branco);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: var(--preto);
+      box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      z-index: 1000;
+      animation: slideDownFade 0.8s ease forwards;
+      flex-wrap: wrap;
+    }
+
+    header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.15);
+      border: 3px solid var(--branco);
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: var(--branco);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    nav {
+      position: fixed;
+      top: 74px;
+      width: 100%;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      z-index: 900;
+      font-weight: 600;
+      font-size: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--cinza-escuro);
+      padding: 10px 15px;
+      border-radius: 12px;
+      transition: background-color 0.3s, color 0.3s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background-color: var(--branco);
+      color: var(--preto);
+      box-shadow: 0 4px 8px rgba(255,255,255,0.4);
+    }
+
+    main {
+      padding-top: 130px;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    section {
+      background: var(--cinza-claro);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(255,255,255,0.1);
+      margin-bottom: 50px;
+      padding: 30px 25px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: var(--branco);
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 1.2px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 25px;
+      line-height: 1.7;
+      color: var(--cinza-escuro);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--branco);
+      color: var(--preto);
+      padding: 14px 28px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 18px;
+      margin-top: 25px;
+      box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .btn i {
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background-color: #cccccc;
+      transform: scale(1.1);
+      box-shadow: 0 7px 20px rgba(255,255,255,0.5);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .gallery img {
+      width: 100%;
+      max-width: 160px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 25px rgba(255,255,255,0.4);
+    }
+
+    #contato {
+      animation: fadeSlideRight 1s ease forwards;
+      opacity: 0;
+    }
+
+    #contato.visible {
+      opacity: 1;
+    }
+
+    #contato p {
+      font-weight: 600;
+      color: var(--cinza-escuro);
+      margin-bottom: 15px;
+      font-size: 17px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: fadeInLeft 0.6s ease forwards;
+    }
+
+    #contato p:nth-child(2) { animation-delay: 0.2s; }
+    #contato p:nth-child(3) { animation-delay: 0.4s; }
+    #contato p:nth-child(4) { animation-delay: 0.6s; }
+    #contato p:nth-child(5) { animation-delay: 0.8s; }
+
+    #contato a {
+      color: var(--branco);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.3s;
+    }
+
+    #contato a:hover {
+      color: #cccccc;
+      text-decoration: underline;
+    }
+
+    #contato i {
+      margin-right: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: var(--cinza-escuro);
+      user-select: none;
+    }
+
+    @keyframes slideDownFade {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideRight {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Media Queries para responsividade */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        padding: 10px 0;
+      }
+
+      header img {
+        width: 80px;
+        height: 80px;
+      }
+
+      header h1 {
+        font-size: 20px;
+        margin-top: 8px;
+      }
+
+      nav {
+        top: 110px;
+        gap: 15px;
+        font-size: 16px;
+        flex-wrap: wrap;
+        padding: 0 10px;
+      }
+
+      main {
+        padding-top: 150px;
+        margin: 0 10px 40px;
+      }
+
+      .gallery img {
+        max-width: 100%;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 1023px) {
+      nav {
+        top: 80px;
+        gap: 20px;
+        font-size: 17px;
+      }
+
+      main {
+        padding-top: 120px;
+        margin: 0 20px 50px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+
+      .gallery img {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="Unhas/e0be939a-6e7c-414d-a8c9-2033712eed33.jpg" alt="Foto Anna Studio" />
+    <h1>AL STUDIO</h1>
+  </header>
+
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <main>
+    <section id="servicos">
+      <h2>🖤 Serviços</h2>
+      <ul>
+        <li><strong>Unha de Gel:</strong> brilho e resistência</li>
+        <li><strong>Pedicure:</strong> cuidado completo para os pés</li>
+        <li><strong>Postiça Realista:</strong> decoração detalhada e sofisticada</li>
+        <li><strong>Manicure:</strong> básica, completa ou spa</li>
+      </ul>
+      <a class="btn" href="https://wa.me/5561998536560" target="_blank">
+        <i class="fab fa-whatsapp"></i> Agendar no WhatsApp
+      </a>
+    </section>
+
+    <section id="galeria">
+      <h2>📸 Galeria</h2>
+      <div class="gallery">
+        <img src="Unhas/WhatsApp Image 2025-08-04 at 23.33.07.jpeg" alt="Unha 1" />
+        <img src="Unhas/WhatsApp Image 2025-08-04 at 23.31.52.jpeg" alt="Unha 2" />
+        <img src="Unhas/WhatsApp Image 2025-08-04 at 23.31.46.jpeg" alt="Unha 3" />
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>📍 Contato & Localização</h2>
+      <p><i class="fas fa-map-marker-alt"></i> Avenida 02, Lt 626, Vila Guaira Velha, Valparaíso de Goiás</p>
+      <p><i class="fab fa-whatsapp"></i> 
+        <strong>WhatsApp:</strong> 
+        <a href="https://wa.me/5561998536560" target="_blank">Clique aqui para agendar</a>
+      </p>
+      <p><i class="fab fa-instagram"></i> 
+        <strong>Instagram:</strong> 
+        <a href="http://instagram.com/anab_eautystudio/" target="_blank">@anab_eautystudio</a>
+      </p>
+      <p><i class="far fa-clock"></i> <strong>Horário:</strong> Segunda a sábado, das 9h às 18h</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 AL Nails Studio — Todos os direitos reservados
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+
+    function revealSections() {
+      const triggerBottom = window.innerHeight * 0.85;
+
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          section.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+  </script>
+
+</body>
+</html>
